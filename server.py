@@ -8,7 +8,7 @@ def format_message(d):
  a=d['campaign']; title='👋 Страница открыта' if d['type']=='visit' else '🖱 Клик по кнопке Telegram'
  esc=lambda v:html.escape(str(v))
  geo=' · '.join(esc(d.get(k) or '—') for k in ('country','region','city'))
- return '\n'.join(['<b>'+title+'</b>','','🌐 <b>Сайт:</b> '+esc(os.getenv('SITE_HOST','lektor-frontend.vercel.app')),'📄 <b>Вариант:</b> '+('2 — с UTM' if d['variant']=='utm' else '1 — без UTM'),'📍 <b>Регион IP ≈:</b> '+geo,'','<b>📣 Реклама</b>',*[(label+': '+esc(a.get(key) or '—')) for key,label in [('source','Источник'),('medium','Канал'),('campaign','Кампания'),('content','Объявление'),('term','Ключевое слово')]]])
+ return '\n'.join(['<b>'+title+'</b>','','🌐 <b>Сайт:</b> '+esc('invest-strategy.blog'),'📄 <b>Вариант:</b> '+('2 — с UTM' if d['variant']=='utm' else '1 — без UTM'),'📍 <b>Регион IP ≈:</b> '+geo,'','<b>📣 Реклама</b>',*[(label+': '+esc(a.get(key) or '—')) for key,label in [('source','Источник'),('medium','Канал'),('campaign','Кампания'),('content','Объявление'),('term','Ключевое слово')]]])
 def worker():
  while True:
   wake.wait(2);wake.clear()
